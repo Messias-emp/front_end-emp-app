@@ -1,39 +1,29 @@
 // App.tsx
-// ===============================================
-// Arquivo principal do aplicativo React Native + Expo
-// com navegação entre telas e tema estilo Matrix.
-// ===============================================
+// App principal: configura o NavigationContainer e o stack de telas
+import * as React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import * as React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-
-// Importando as telas criadas
-import HomeScreen from './screens/HomeScreen';
-import ContactScreen from './screens/ContactScreen';
-import SobreScreen from './screens/SobreScreen';
-
-
-// Criando o Stack Navigator (pilha de navegação)
-const Stack = createNativeStackNavigator();
+import HomeScreen from "./screens/HomeScreen";
+import SobreScreen from "./screens/SobreScreen";
+import ContactScreen from "./screens/ContactScreen";
+import { RootStackParamList } from "./types";
+// Criamos o Stack com a tipagem do RootStackParamList
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   return (
-    // NavigationContainer é o provedor de navegação principal
     <NavigationContainer>
       <Stack.Navigator
+        initialRouteName="Home"
         screenOptions={{
-          headerShown: false, // Oculta o cabeçalho padrão
-          animation: 'slide_from_right', // Transição entre telas
+          headerShown: false,
+          animation: "slide_from_right",
         }}
       >
-        {/* Tela inicial */}
         <Stack.Screen name="Home" component={HomeScreen} />
-
-        {/* Tela de contato */}
-        <Stack.Screen name="Contact" component={ContactScreen} />
-        {/* Tela sobre */}
         <Stack.Screen name="Sobre" component={SobreScreen} />
+        <Stack.Screen name="Contact" component={ContactScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
