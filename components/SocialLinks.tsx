@@ -1,4 +1,4 @@
-// components/SocialLinks.tsx
+
 import React from "react";
 import { View, TouchableOpacity, Linking, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";

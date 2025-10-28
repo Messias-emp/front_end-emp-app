@@ -13,10 +13,10 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      {/* Efeito Matrix fica posicionado atrás */}
+      {}
       <MatrixBackground />
 
-      {/* Conteúdo principal */}
+      {}
       <View style={styles.content}>
         <Image source={require("../assets/perfil.jpg")} style={styles.avatar} />
 
@@ -54,14 +54,14 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "transparent", // importante: deixa o fundo do Matrix visível
+    backgroundColor: "transparent", 
   },
   content: {
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
-    backgroundColor: "rgba(0,0,0,0.6)", // leve transparência p/ destacar o texto
+    backgroundColor: "rgba(0,0,0,0.6)", 
   },
   avatar: {
     width: 140,

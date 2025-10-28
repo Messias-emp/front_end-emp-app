@@ -1,4 +1,4 @@
-// components/MatrixBackground.tsx
+
 import React, { useEffect, useRef } from "react";
 import { Animated, Dimensions, View, StyleSheet } from "react-native";
 

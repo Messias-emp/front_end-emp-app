@@ -1,4 +1,4 @@
-// screens/ContactScreen.tsx
+
 import React, { useState } from "react";
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, Linking } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -7,8 +7,8 @@ import MatrixBackground from "../components/MatrixBackground";
 import { RootStackParamList } from "../types";
 import { FontAwesome } from "@expo/vector-icons";
 
-// altere para a URL correta do seu backend
-const BACKEND_URL = "https://back-end-emp-app.onrender.com/api/contato"; // EXEMPLO
+
+const BACKEND_URL = "https://back-end-emp-app.onrender.com/api/contato"; 
 
 type ContactNavProp = NativeStackNavigationProp<RootStackParamList, "Contact">;
 
@@ -73,7 +73,7 @@ export default function ContactScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1,
-     backgroundColor: "rgba(0,0,0,0.6)", // leve transparência p/ destacar o texto
+     backgroundColor: "rgba(0,0,0,0.6)", 
      alignItems: "center",
      padding: 20, 
      paddingTop: 36, 

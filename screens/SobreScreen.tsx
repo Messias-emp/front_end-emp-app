@@ -1,4 +1,4 @@
-// screens/SobreScreen.tsx
+
 import React from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity, ScrollView } from "react-native";
 import { useNavigation } from "@react-navigation/native";
@@ -51,7 +51,7 @@ export default function SobreScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, 
-    backgroundColor: "rgba(0,0,0,0.6)", // leve transparência p/ destacar o texto
+    backgroundColor: "rgba(0,0,0,0.6)", 
      alignItems: "center",
       padding: 20,
        paddingTop: 40, 

@@ -1,5 +1,5 @@
-// App.tsx
-// App principal: configura o NavigationContainer e o stack de telas
+
+
 import * as React from "react";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -8,7 +8,7 @@ import HomeScreen from "./screens/HomeScreen";
 import SobreScreen from "./screens/SobreScreen";
 import ContactScreen from "./screens/ContactScreen";
 import { RootStackParamList } from "./types";
-// Criamos o Stack com a tipagem do RootStackParamList
+
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
