@@ -3,39 +3,52 @@ name: 🧹 Limpar Comentários Automático
 on:
   push:
     branches:
-      - main # altere se sua branch principal for outra
+      - main
 
 jobs:
   clean-code:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: write # permite o push automático
+      contents: write
 
     steps:
       # 1️⃣ Clona o código
       - name: 🔄 Baixar código
         uses: actions/checkout@v4
 
-      # 2️⃣ Configura o Node.js
+      # 2️⃣ Configura Node.js
       - name: ⚙️ Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      # 3️⃣ Instala as dependências
+      # 3️⃣ Instala dependências do projeto e do strip-comments
       - name: 📦 Instalar dependências
-        run: npm install
+        run: |
+          npm install
+          npm install strip-comments --save-dev
 
-      # 4️⃣ Instala o strip-comments (garante que existe)
-      - name: 🧰 Instalar strip-comments
-        run: npm install -g strip-comments-cli
-
-      # 5️⃣ Remove todos os comentários
+      # 4️⃣ Cria e executa script para limpar comentários
       - name: 🧽 Remover comentários
-        run: npx strip-comments './**/*.{js,jsx,ts,tsx}' --replace
+        run: |
+          node -e "
+          import fs from 'fs';
+          import path from 'path';
+          import strip from 'strip-comments';
+          function walk(dir) {
+            for (const file of fs.readdirSync(dir)) {
+              const full = path.join(dir, file);
+              if (fs.statSync(full).isDirectory()) walk(full);
+              else if (/\.(js|jsx|ts|tsx)$/.test(file)) {
+                const content = fs.readFileSync(full, 'utf8');
+                fs.writeFileSync(full, strip(content));
+              }
+            }
+          }
+          walk('.');"
 
-      # 6️⃣ Faz commit automático com o código limpo
+      # 5️⃣ Faz commit automático das alterações limpas
       - name: 💾 Commitar alterações limpas
         run: |
           git config --global user.name "GitHub Action"
