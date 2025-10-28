@@ -3,32 +3,39 @@ name: 🧹 Limpar Comentários Automático
 on:
   push:
     branches:
-      - main # ou "master", dependendo do nome da sua branch principal
+      - main # altere se sua branch principal for outra
 
 jobs:
   clean-code:
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: write # permite o push automático
+
     steps:
-      # 1️⃣ Clona o código do repositório
+      # 1️⃣ Clona o código
       - name: 🔄 Baixar código
         uses: actions/checkout@v4
 
-      # 2️⃣ Instala o Node.js (mesma versão que você usa localmente)
+      # 2️⃣ Configura o Node.js
       - name: ⚙️ Configurar Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      # 3️⃣ Instala as dependências do projeto
+      # 3️⃣ Instala as dependências
       - name: 📦 Instalar dependências
         run: npm install
 
-      # 4️⃣ Remove todos os comentários do código
+      # 4️⃣ Instala o strip-comments (garante que existe)
+      - name: 🧰 Instalar strip-comments
+        run: npm install -g strip-comments-cli
+
+      # 5️⃣ Remove todos os comentários
       - name: 🧽 Remover comentários
         run: npx strip-comments './**/*.{js,jsx,ts,tsx}' --replace
 
-      # 5️⃣ Faz commit automático com o código limpo
+      # 6️⃣ Faz commit automático com o código limpo
       - name: 💾 Commitar alterações limpas
         run: |
           git config --global user.name "GitHub Action"
